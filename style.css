@@ -163,6 +163,10 @@ body {
     margin-bottom: 28px;
 }
 
+.title-light {
+    color: #ffffff;
+}
+
 .about-lead {
     font-size: clamp(1.1rem, 2vw, 1.4rem);
     font-weight: 400;
@@ -185,7 +189,95 @@ body {
 }
 
 /* ================================
-   SECCIÓN 3: PRODUCTOS (BLANCO)
+   SECCIÓN 3: GRABADO LÁSER (NEGRO)
+   ================================ */
+.section-engraving {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #080808;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 24px 40px;
+}
+
+.engraving-container {
+    max-width: 960px;
+    width: 100%;
+    margin: auto 0;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+    margin-bottom: 14px;
+}
+
+.engraving-lead {
+    max-width: 660px;
+    margin: 0 auto 54px;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #b5b5b5;
+}
+
+.engraving-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    text-align: left;
+}
+
+.engraving-card {
+    background-color: #111111;
+    border: 1px solid #242424;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.3s ease;
+}
+
+.engraving-card:hover {
+    border-color: #555555;
+}
+
+.engraving-card h3 {
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.engraving-card p {
+    font-size: 0.94rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #a3a3a3;
+    margin-bottom: 24px;
+}
+
+.engraving-tag {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d4d4d4;
+}
+
+/* ================================
+   SECCIÓN 4: PRODUCTOS (BLANCO)
    ================================ */
 .section-products {
     min-height: 100vh;
@@ -196,7 +288,6 @@ body {
     align-items: center;
     justify-content: center;
     padding: 90px 40px;
-    border-top: 1px solid #f0f0f0;
 }
 
 .products-container {
@@ -288,7 +379,7 @@ body {
     width: 100%;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 40px 24px 80px;
+    padding: 24px 24px 80px;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     gap: 64px;
@@ -300,14 +391,60 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 12px;
+}
+
+/* Contenedor relativo para posicionar el grabado sobre el USB */
+.usb-preview-stage {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
 }
 
 .detail-img {
     width: 100%;
-    max-width: 480px;
     height: auto;
     object-fit: contain;
+    display: block;
+}
+
+/* Zona plana del pendrive superior donde aparece el grabado */
+.engraving-overlay {
+    position: absolute;
+    top: 30%;
+    left: 41%;
+    transform: translate(-50%, -50%);
+    width: 44%;
+    height: 18%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 4px;
+}
+
+.engraving-preview-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(0.7rem, 1.5vw, 1.05rem);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(40, 40, 40, 0.78);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    mix-blend-mode: multiply;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.engraving-preview-logo {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(140%) brightness(45%);
+    opacity: 0.78;
+    mix-blend-mode: multiply;
+    display: none;
 }
 
 .detail-info {
@@ -337,20 +474,20 @@ body {
     font-size: 1.35rem;
     font-weight: 400;
     color: #222222;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 .detail-description {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 300;
-    line-height: 1.85;
+    line-height: 1.8;
     color: #555555;
-    margin-bottom: 36px;
+    margin-bottom: 28px;
 }
 
 /* Selector de colores */
 .color-selector {
-    margin-bottom: 36px;
+    margin-bottom: 28px;
 }
 
 .color-label {
@@ -401,7 +538,6 @@ body {
     cursor: not-allowed;
 }
 
-/* Tooltip "No disponible" al pasar el ratón */
 .color-unavailable::after {
     content: attr(data-tooltip);
     position: absolute;
@@ -424,6 +560,149 @@ body {
 .color-unavailable:hover::after {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
+}
+
+/* Panel interactivo de grabado láser */
+.engraving-box {
+    width: 100%;
+    border: 1px solid #e5e5e5;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.engraving-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #111111;
+    user-select: none;
+}
+
+.engraving-toggle input {
+    width: 16px;
+    height: 16px;
+    accent-color: #111111;
+    cursor: pointer;
+}
+
+.engraving-price-badge {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #666666;
+}
+
+.engraving-controls {
+    display: none;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #efefef;
+}
+
+.engraving-controls.active {
+    display: block;
+}
+
+.engraving-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.engraving-tab {
+    flex: 1;
+    padding: 9px 12px;
+    background-color: #f5f5f5;
+    color: #555555;
+    border: 1px solid #e2e2e2;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.engraving-tab.active {
+    background-color: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+
+.engraving-panel {
+    display: none;
+}
+
+.engraving-panel.active {
+    display: block;
+}
+
+.engraving-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d4d4d4;
+    font-family: inherit;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    color: #111111;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.engraving-input:focus {
+    border-color: #111111;
+}
+
+.engraving-hint {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    font-weight: 300;
+    color: #888888;
+}
+
+.logo-upload-label {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px dashed #bdbdbd;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #333333;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.logo-upload-label:hover {
+    border-color: #111111;
+    background-color: #fafafa;
+}
+
+.logo-file-input {
+    display: none;
+}
+
+.remove-logo-btn {
+    display: none;
+    margin-top: 10px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.75rem;
+    color: #777777;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.remove-logo-btn:hover {
+    color: #111111;
 }
 
 /* Botón de compra */
@@ -452,6 +731,10 @@ body {
 @media (max-width: 960px) {
     .products-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .engraving-cards {
+        grid-template-columns: 1fr;
     }
 
     .product-detail {
