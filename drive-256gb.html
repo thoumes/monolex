@@ -73,9 +73,36 @@
                 </div>
             </div>
 
-            <button type="button" class="buy-btn">Buy Now</button>
+            <button type="button" id="buy-now-btn" class="buy-btn">Buy Now</button>
         </div>
     </main>
+
+    <!-- MODAL DE RESUMEN DE PEDIDO -->
+    <div id="order-modal" class="order-modal">
+        <div class="order-modal-content">
+            <button type="button" id="modal-close" class="modal-close" aria-label="Close">×</button>
+            <span class="modal-eyebrow">Order Summary</span>
+            <h2 class="modal-title">Ready to Hold Your Future</h2>
+            <div class="modal-summary-list">
+                <div class="modal-row"><span>Model</span><strong id="modal-model"></strong></div>
+                <div class="modal-row"><span>Finish</span><strong>Silver Alloy</strong></div>
+                <div class="modal-row"><span>Laser Engraving</span><strong id="modal-engraving"></strong></div>
+                <div class="modal-row"><span>Shipping</span><strong>2–5 Business Days</strong></div>
+            </div>
+            <div class="modal-total">
+                <span>Total</span>
+                <span id="modal-total"></span>
+            </div>
+            <p class="modal-demo-note">Demo Store — Order simulated for the Monolex International Business Communication presentation. No payment has been processed.</p>
+            <button type="button" id="modal-done-btn" class="modal-done-btn">Close Preview</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <p>© 2025 MONOLEX. International Business Communication Project — Alejandro, Cristina, Daniel, Eren &amp; Theis.</p>
+        </div>
+    </footer>
 
     <script src="engraving.js"></script>
 </body>
