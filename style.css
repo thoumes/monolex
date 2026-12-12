@@ -411,8 +411,8 @@ body {
 /* Zona plana del pendrive superior donde aparece el grabado */
 .engraving-overlay {
     position: absolute;
-    top: 35%;
-    left: 43%;
+    top: 40.5%;
+    left: 45%;
     transform: translate(-50%, -50%);
     width: 44%;
     height: 18%;
