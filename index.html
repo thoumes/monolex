@@ -11,6 +11,17 @@
 </head>
 <body>
 
+    <!-- BARRA DE NAVEGACIÓN FIJA -->
+    <nav class="main-nav">
+        <a href="#hero" class="main-nav-logo">MONOLEX</a>
+        <div class="main-nav-links">
+            <a href="#about">About</a>
+            <a href="#engraving">Engraving</a>
+            <a href="#specs">Specs</a>
+            <a href="#products">Collection</a>
+        </div>
+    </nav>
+
     <!-- SECCIÓN 1: PORTADA (FONDO NEGRO) -->
     <section id="hero" class="section-hero">
         <header class="hero-header">
@@ -32,7 +43,7 @@
 
     <!-- SECCIÓN 2: RESUMEN DE MONOLEX (FONDO BLANCO) -->
     <section id="about" class="section-about">
-        <div class="about-container">
+        <div class="about-container reveal">
             <h2 class="section-title">Monolex</h2>
             <p class="about-lead">
                 Data ownership must return to the individual.
@@ -59,7 +70,7 @@
 
     <!-- SECCIÓN 3: GRABADO LÁSER B2C / B2B (FONDO NEGRO) -->
     <section id="engraving" class="section-engraving">
-        <div class="engraving-container">
+        <div class="engraving-container reveal">
             <span class="section-eyebrow">Precision Personalization</span>
             <h2 class="section-title title-light">Laser Engraving</h2>
             <p class="engraving-lead">
@@ -69,21 +80,73 @@
 
             <div class="engraving-cards">
                 <div class="engraving-card">
-                    <h3>Personal (B2C)</h3>
-                    <p>
-                        Etch your name, initials, or a meaningful date directly into the alloy. 
-                        Ideal as a signature everyday accessory or a timeless personalized gift.
-                    </p>
+                    <div>
+                        <h3>Personal (B2C)</h3>
+                        <p>
+                            Etch your name, initials, or a meaningful date directly into the alloy. 
+                            Ideal as a signature everyday accessory or a timeless personalized gift.
+                        </p>
+                    </div>
                     <span class="engraving-tag">Text Engraving · +€5</span>
                 </div>
 
                 <div class="engraving-card">
-                    <h3>Corporate (B2B)</h3>
-                    <p>
-                        Upload your company logo or custom emblem for executive gifts, client onboarding, 
-                        and exclusive events. Bulk order discounts available.
-                    </p>
-                    <span class="engraving-tag">Logo Engraving · +€5</span>
+                    <div>
+                        <h3>Corporate (B2B)</h3>
+                        <p>
+                            Upload your company logo or custom emblem for executive gifts, client onboarding, 
+                            and exclusive events. Bulk order discounts available.
+                        </p>
+                    </div>
+                    <div class="b2b-footer">
+                        <span class="engraving-tag">Logo Engraving · +€5</span>
+                        <button type="button" id="b2b-quote-toggle" class="b2b-btn">Request a Quote</button>
+                    </div>
+
+                    <form id="b2b-quote-form" class="b2b-form">
+                        <input type="text" id="b2b-company" class="b2b-input" placeholder="Company Name" required>
+                        <input type="number" id="b2b-qty" class="b2b-input" placeholder="Estimated Quantity (e.g. 50)" min="10" required>
+                        <input type="email" id="b2b-email" class="b2b-input" placeholder="Work Email" required>
+                        <button type="submit" class="b2b-submit">Send Inquiry</button>
+                        <p id="b2b-feedback" class="b2b-feedback"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <a href="#specs" class="scroll-arrow arrow-light" aria-label="Scroll to Specifications">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </a>
+    </section>
+
+    <!-- SECCIÓN 4: ESPECIFICACIONES TÉCNICAS (FONDO NEGRO) -->
+    <section id="specs" class="section-specs">
+        <div class="specs-container reveal">
+            <span class="section-eyebrow">Precision Engineering</span>
+            <h2 class="section-title title-light">Technical Specifications</h2>
+
+            <div class="specs-image-wrap">
+                <img src="technical_design.jpg" alt="Monolex Technical Schematic" class="specs-img">
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <span class="spec-label">Construction</span>
+                    <span class="spec-value">Single-Piece Metal Alloy</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Interface</span>
+                    <span class="spec-value">USB 3.2 High-Speed</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Dimensions</span>
+                    <span class="spec-value">45.0 × 12.0 × 4.5 mm</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Protection</span>
+                    <span class="spec-value">Waterproof &amp; Shock-Resistant</span>
                 </div>
             </div>
         </div>
@@ -95,9 +158,9 @@
         </a>
     </section>
 
-    <!-- SECCIÓN 4: PRODUCTOS (FONDO BLANCO) -->
+    <!-- SECCIÓN 5: PRODUCTOS (FONDO BLANCO) -->
     <section id="products" class="section-products">
-        <div class="products-container">
+        <div class="products-container reveal">
             <h2 class="section-title">The Collection</h2>
 
             <div class="products-grid">
@@ -132,5 +195,30 @@
         </div>
     </section>
 
+    <!-- PIE DE PÁGINA CORPORATIVO -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">MONOLEX</span>
+                <p class="footer-slogan">Hold Your Future</p>
+            </div>
+
+            <div class="footer-details">
+                <p>Tracked Courier Delivery: 2–5 Business Days</p>
+                <p>GDPR &amp; KVKK Privacy Compliant · Offline Security</p>
+            </div>
+
+            <div class="footer-social">
+                <a href="#hero" aria-label="Instagram">Instagram</a>
+                <a href="#hero" aria-label="LinkedIn">LinkedIn</a>
+                <a href="#hero" aria-label="X">X</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 MONOLEX. International Business Communication Project — Alejandro, Cristina, Daniel, Eren &amp; Theis.</p>
+        </div>
+    </footer>
+
+    <script src="engraving.js"></script>
 </body>
 </html>
