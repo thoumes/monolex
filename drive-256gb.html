@@ -18,13 +18,19 @@
 
     <main class="product-detail">
         <div class="detail-image-box">
-            <img src="design.jpeg" alt="Monolex Drive 256GB" class="detail-img">
+            <div class="usb-preview-stage">
+                <img src="design.jpeg" alt="Monolex Drive 256GB" class="detail-img">
+                <div class="engraving-overlay">
+                    <span id="preview-text" class="engraving-preview-text"></span>
+                    <img id="preview-logo" class="engraving-preview-logo" alt="Custom Logo Preview">
+                </div>
+            </div>
         </div>
 
         <div class="detail-info">
             <span class="detail-tier">Professional Grade</span>
             <h1 class="detail-title">Monolex Drive 256GB</h1>
-            <p class="detail-price">€59</p>
+            <p id="product-price" class="detail-price" data-base-price="59">€59</p>
             <p class="detail-description">
                 Crafted for privacy-conscious professionals—architects, consultants, lawyers, and creatives—who 
                 handle sensitive client work and large project files. The 256GB edition keeps your critical 
@@ -40,9 +46,37 @@
                 </div>
             </div>
 
+            <div class="engraving-box">
+                <label class="engraving-toggle">
+                    <input type="checkbox" id="engraving-toggle">
+                    <span>Add Custom Laser Engraving</span>
+                    <span class="engraving-price-badge">+€5</span>
+                </label>
+
+                <div id="engraving-controls" class="engraving-controls">
+                    <div class="engraving-tabs">
+                        <button type="button" class="engraving-tab active" data-mode="text">Text</button>
+                        <button type="button" class="engraving-tab" data-mode="logo">Logo (B2B / Custom)</button>
+                    </div>
+
+                    <div id="panel-text" class="engraving-panel active">
+                        <input type="text" id="engraving-text-input" class="engraving-input" maxlength="14" placeholder="Enter name or initials...">
+                        <p class="engraving-hint">Max 14 characters. Preview updates live on the drive.</p>
+                    </div>
+
+                    <div id="panel-logo" class="engraving-panel">
+                        <label for="engraving-logo-input" class="logo-upload-label">Upload Logo (PNG / JPG / SVG)</label>
+                        <input type="file" id="engraving-logo-input" class="logo-file-input" accept="image/*">
+                        <button type="button" id="remove-logo-btn" class="remove-logo-btn">Remove logo</button>
+                        <p class="engraving-hint">Transparent PNG logos give the cleanest laser preview.</p>
+                    </div>
+                </div>
+            </div>
+
             <button type="button" class="buy-btn">Buy Now</button>
         </div>
     </main>
 
+    <script src="engraving.js"></script>
 </body>
 </html>
